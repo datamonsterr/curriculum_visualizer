@@ -1,0 +1,93 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "build",
+  "share": "manual",
+  "autoupdate": false,
+  "snapshot": true,
+  "instructions": ["AGENTS.md"],
+  "watcher": {
+    "ignore": [
+      ".venv/**",
+      "__pycache__/**",
+      ".pytest_cache/**",
+      ".ruff_cache/**",
+      ".mypy_cache/**",
+      ".pyright/**",
+      "dist/**",
+      "build/**"
+    ]
+  },
+  "mcp": {
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true,
+      "headers": {
+        "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}"
+      }
+    },
+    "markitdown": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "markitdown-mcp"
+      ],
+      "enabled": true,
+      "timeout": 15000
+    }
+  },
+  "permission": {
+    "bash": "ask",
+    "edit": "allow",
+    "webfetch": "allow",
+    "skill": {
+      "*": "allow"
+    }
+  },
+  "agent": {
+    "curriculum-planner": {
+      "description": "Plans curriculum parser and diagram work without editing files",
+      "mode": "primary",
+      "permission": {
+        "edit": "ask",
+        "bash": "ask",
+        "webfetch": "allow",
+        "task": {
+          "*": "allow"
+        }
+      },
+      "temperature": 0.1,
+      "color": "info"
+    },
+    "curriculum-explorer": {
+      "description": "Explores curriculum data, schema, and parser edge cases",
+      "mode": "subagent",
+      "permission": {
+        "edit": "deny",
+        "bash": {
+          "*": "ask",
+          "python *": "allow",
+          "uv run *": "allow",
+          "ls *": "allow"
+        },
+        "webfetch": "allow"
+      },
+      "temperature": 0.1,
+      "color": "accent"
+    },
+    "curriculum-implementer": {
+      "description": "Implements parser, validation, and diagram rendering for the curriculum visualizer",
+      "mode": "subagent",
+      "permission": {
+        "edit": "allow",
+        "bash": "ask",
+        "webfetch": "allow",
+        "task": {
+          "*": "allow"
+        }
+      },
+      "temperature": 0.2,
+      "color": "success"
+    }
+  }
+}
